@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ElderCare Digital Platform — Demo</title>
+<meta name="description" content="End-to-end elder-care platform with Patient/Caregiver, Nurse and Doctor portals." />
+<style>
+  :root {
+    --p50:#ecfeff; --p100:#cffafe; --p500:#06b6d4; --p600:#0891b2; --p700:#0e7490; --p900:#164e63;
+    --a500:#0d9488; --a600:#0f766e;
+    --g50:#f8fafc; --g100:#f1f5f9; --g200:#e2e8f0; --g300:#cbd5e1; --g400:#94a3b8; --g500:#64748b; --g600:#475569; --g700:#334155; --g800:#1e293b; --g900:#0f172a;
+    --r50:#fef2f2; --r100:#fee2e2; --r600:#dc2626; --r700:#b91c1c;
+    --gr50:#f0fdf4; --gr100:#dcfce7; --gr600:#16a34a; --gr700:#15803d;
+    --am50:#fffbeb; --am100:#fef3c7; --am700:#b45309;
+    --b50:#eff6ff; --b100:#dbeafe; --b700:#1d4ed8;
+    --rad:14px; --shadow:0 4px 6px -1px rgba(15,23,42,.08),0 2px 4px -2px rgba(15,23,42,.06);
+    --shadow-lg:0 20px 40px -12px rgba(15,23,42,.18);
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--g800);background:var(--g50);line-height:1.55}
+  a{color:var(--p700)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{color:var(--g900);line-height:1.2;margin:0 0 .5em}
+  h2{font-size:2rem;letter-spacing:-.02em}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--a600)}
+  .muted{color:var(--g500)}
+  section{padding:80px 0}
+
+  /* nav */
+  nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--g200)}
+  nav.top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--g900);text-decoration:none}
+  .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--p500),var(--a500));display:grid;place-items:center;color:#fff}
+  nav.top .links{margin-left:auto;display:flex;gap:22px}
+  nav.top .links a{color:var(--g600);text-decoration:none;font-weight:500;font-size:.93rem}
+  nav.top .links a:hover{color:var(--a600)}
+  @media(max-width:720px){nav.top .links{display:none}}
+
+  /* hero */
+  .hero{padding:90px 0 70px;background:radial-gradient(1000px 500px at 80% -10%,var(--p100),transparent),radial-gradient(700px 400px at 0% 0%,#d1fae5,transparent)}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.03em;max-width:820px}
+  .hero h1 span{background:linear-gradient(90deg,var(--p600),var(--a500));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:1.2rem;color:var(--g600);max-width:680px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:.95rem;font-family:inherit}
+  .btn.primary{background:var(--a600);color:#fff;box-shadow:0 6px 16px -6px rgba(13,148,136,.6)}
+  .btn.primary:hover{background:#115e59}
+  .btn.ghost{background:#fff;color:var(--g800);border-color:var(--g300)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+  .stat{background:#fff;border:1px solid var(--g200);border-radius:var(--rad);padding:18px 20px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.7rem;color:var(--g900)}
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* portals */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+  @media(max-width:900px){.grid3{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--g200);border-radius:var(--rad);padding:26px;box-shadow:var(--shadow)}
+  .card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px}
+  .card ul{padding-left:18px;margin:10px 0 0;color:var(--g600)}
+  .card li{margin:6px 0}
+
+  /* demo */
+  #demo{background:#fff;border-top:1px solid var(--g200);border-bottom:1px solid var(--g200)}
+  .tabs{display:inline-flex;background:var(--g100);border-radius:999px;padding:4px;margin:24px 0}
+  .tab{border:0;background:transparent;padding:10px 18px;border-radius:999px;font-weight:600;color:var(--g600);cursor:pointer;font-family:inherit;font-size:.92rem}
+  .tab.active{background:#fff;color:var(--a600);box-shadow:var(--shadow)}
+  .app{border:1px solid var(--g200);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:220px 1fr;min-height:540px;background:var(--g50)}
+  @media(max-width:820px){.app{grid-template-columns:1fr}.side{display:none}}
+  .side{background:var(--g900);color:var(--g300);padding:20px 14px}
+  .side .brand{color:#fff;margin-bottom:24px;padding:0 6px}
+  .side .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--g500);padding:0 10px;margin-bottom:8px}
+  .side .item{padding:9px 10px;border-radius:8px;font-size:.9rem;margin-bottom:2px}
+  .side .item.on{background:rgba(13,148,136,.25);color:#fff}
+  .main{display:flex;flex-direction:column}
+  .bar{height:58px;background:#fff;border-bottom:1px solid var(--g200);display:flex;align-items:center;padding:0 22px;gap:12px}
+  .bar h3{margin:0;font-size:1.05rem}
+  .chip{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.85rem}
+  .av{width:32px;height:32px;border-radius:50%;background:var(--p100);color:var(--p700);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+  .content{padding:22px;display:grid;gap:16px}
+  .row{display:grid;gap:16px}
+  .r4{grid-template-columns:repeat(4,1fr)} .r2{grid-template-columns:1.4fr 1fr}
+  @media(max-width:820px){.r4{grid-template-columns:repeat(2,1fr)}.r2{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--g200);border-radius:12px;padding:16px}
+  .panel h4{margin:0 0 10px;font-size:.92rem;color:var(--g700)}
+  .kpi small{color:var(--g500);font-size:.78rem}
+  .kpi b{display:block;font-size:1.35rem;color:var(--g900)}
+  .kpi .trend{font-size:.75rem}
+  table{width:100%;border-collapse:collapse;font-size:.86rem}
+  th{text-align:left;color:var(--g500);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;padding:8px 6px;border-bottom:1px solid var(--g200)}
+  td{padding:9px 6px;border-bottom:1px solid var(--g100)}
+  tr.abn td{background:var(--r50)}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700}
+  .b-high{background:var(--r100);color:var(--r700)} .b-low{background:var(--am100);color:var(--am700)}
+  .b-ok{background:var(--gr100);color:var(--gr700)} .b-info{background:var(--b100);color:var(--b700)}
+  .b-pend{background:var(--g100);color:var(--g600)}
+  .note{background:var(--p50);border-left:3px solid var(--a500);padding:10px 12px;border-radius:6px;font-size:.86rem}
+  .q{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--g200);border-radius:10px;margin-bottom:8px;background:#fff}
+  .q.urgent{border-color:#fca5a5;background:var(--r50)}
+  .q .who{font-weight:600} .q .sub{font-size:.8rem;color:var(--g500)}
+  .q .badge{margin-left:auto}
+  .vit{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .vit label{font-size:.75rem;color:var(--g500);display:block;margin-bottom:3px}
+  input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--g300);border-radius:8px;font-family:inherit;font-size:.88rem;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a500);box-shadow:0 0 0 3px rgba(13,148,136,.18)}
+  .hide{display:none!important}
+  .spark{width:100%;height:46px}
+
+  /* simulator */
+  .sim{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+  @media(max-width:900px){.sim{grid-template-columns:1fr}}
+  .simrow{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--g100)}
+  .simrow span.rng{font-size:.78rem;color:var(--g500)}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;counter-reset:s}
+  @media(max-width:900px){.flow{grid-template-columns:1fr}}
+  .step{padding:26px;border-left:2px dashed var(--g300);position:relative}
+  .step:first-child{border-left:0}
+  .step::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--a600);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+
+  /* tech */
+  .tech{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .tech span{background:#fff;border:1px solid var(--g200);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.88rem}
+  pre{background:var(--g900);color:#e2e8f0;padding:20px;border-radius:12px;overflow:auto;font-family:var(--mono);font-size:.85rem;line-height:1.7}
+  pre .c{color:var(--g500)}
+  footer{padding:36px 0;border-top:1px solid var(--g200);color:var(--g500);font-size:.88rem;background:#fff}
+  .disclaimer{font-size:.8rem;color:var(--g500);margin-top:14px}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="logo">♥</span>ElderCare</a>
+    <div class="links">
+      <a href="#portals">Portals</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#lab">Lab Engine</a>
+      <a href="#flow">Workflow</a>
+      <a href="#tech">Tech</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Elder-care, connected end to end</div>
+    <h1>One platform for <span>families, nurses &amp; doctors</span> caring for older adults.</h1>
+    <p class="lead">ElderCare brings home-care subscriptions, nurse visits, vitals, lab reports and clinical review into a single, role-aware platform, so abnormal results reach a doctor fast and families always know what's happening.</p>
+    <div class="cta">
+      <a class="btn primary" href="#demo">▶ Try the interactive demo</a>
+      <a class="btn ghost" href="#portals">Explore the portals</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span class="muted">Role-based portals</span></div>
+      <div class="stat"><b>Auto</b><span class="muted">Abnormal lab flagging</span></div>
+      <div class="stat"><b>100%</b><span class="muted">Actions audit-logged</span></div>
+      <div class="stat"><b>RBAC</b><span class="muted">Assigned-patient access only</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="portals">
+  <div class="wrap">
+    <div class="eyebrow">Three portals, one record</div>
+    <h2>Built for everyone in the circle of care</h2>
+    <p class="muted">Each role sees exactly what it needs, and only for the patients it's responsible for.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico" style="background:var(--p50)">👵</div>
+        <h3>Patient &amp; Caregiver</h3>
+        <ul>
+          <li>Daily, weekly, twice-weekly or custom care plans, with pause, resume and cancel</li>
+          <li>On-demand, scheduled &amp; emergency home-care booking</li>
+          <li>Online or in-person doctor consultations</li>
+          <li>Shop for medicines, supplies &amp; mobility aids</li>
+          <li>Dashboard with vitals, labs, photos &amp; doctor notes</li>
+          <li>Trend analytics &amp; stability index</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:#d1fae5">🩺</div>
+        <h3>Nurse / HCP</h3>
+        <ul>
+          <li>Daily visit schedule &amp; assigned patient roster</li>
+          <li>Structured vitals: temp, BP, SpO₂, glucose, pulse, weight</li>
+          <li>Lab upload (scan/PDF) with structured value entry</li>
+          <li>Abnormal values detected automatically against reference ranges</li>
+          <li>Condition photos with body-site tagging</li>
+          <li>Visit lifecycle: pending → in-progress → completed</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ico" style="background:var(--b50)">👨‍⚕️</div>
+        <h3>Doctor</h3>
+        <ul>
+          <li>Review queue with abnormal labs surfaced first, in red</li>
+          <li>Per-value HIGH/LOW flags with reference ranges</li>
+          <li>Full patient chart: vitals trends, lab &amp; note history</li>
+          <li>Clinical notes + instructions back to the nurse</li>
+          <li>Publish approved summaries to the family dashboard</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="eyebrow">Interactive demo</div>
+    <h2>See it from every seat</h2>
+    <p class="muted">Switch roles to explore each portal. Everything here runs in your browser with sample data, and no real patient information is used.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-role="patient">Patient / Caregiver</button>
+      <button class="tab" data-role="hcp">Nurse / HCP</button>
+      <button class="tab" data-role="doctor">Doctor</button>
+    </div>
+
+    <div class="app">
+      <aside class="side">
+        <div class="brand"><span class="logo">♥</span>ElderCare</div>
+        <div class="lbl" id="sideLbl">Patient Portal</div>
+        <div id="sideNav"></div>
+      </aside>
+      <div class="main">
+        <div class="bar">
+          <h3 id="barTitle">Overview</h3>
+          <div class="chip"><span class="av" id="avatar">ES</span><span><b id="uname">Eleanor Smith</b><br><span class="muted" id="urole" style="font-size:.75rem">Patient</span></span></div>
+        </div>
+
+        <!-- PATIENT -->
+        <div class="content" data-view="patient">
+          <div class="row r4">
+            <div class="panel kpi"><small>Blood pressure</small><b>128/82</b><span class="trend muted">mmHg · today</span></div>
+            <div class="panel kpi"><small>SpO₂</small><b>97%</b><span class="trend" style="color:var(--gr600)">● Normal</span></div>
+            <div class="panel kpi"><small>Glucose</small><b>118</b><span class="trend" style="color:var(--r600)">▲ mg/dL · high</span></div>
+            <div class="panel kpi"><small>Stability index</small><b>82</b><span class="trend" style="color:var(--gr600)">▲ +4 this month</span></div>
+          </div>
+          <div class="row r2">
+            <div class="panel">
+              <h4>Systolic BP · last 8 visits</h4>
+              <svg class="spark" id="sparkBP" viewBox="0 0 300 46" preserveAspectRatio="none"></svg>
+              <h4 style="margin-top:14px">Fasting glucose · last 8 visits</h4>
+              <svg class="spark" id="sparkGlu" viewBox="0 0 300 46" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="panel">
+              <h4>Active subscriptions</h4>
+              <table>
+                <tr><td>Chronic Care, Twice-weekly</td><td><span class="badge b-ok">Active</span></td></tr>
+                <tr><td>Post-op Recovery, Daily</td><td><span class="badge b-pend">Paused</span></td></tr>
+              </table>
+              <h4 style="margin-top:16px">Next visit</h4>
+              <div class="muted" style="font-size:.88rem">Thu · 10:00 AM · Nurse Grace Lee</div>
+            </div>
+          </div>
+          <div class="panel">
+            <h4>Published note from Dr. Alan Patel</h4>
+            <div class="note">Pre-diabetic range confirmed. Mild anemia likely nutritional. Starting metformin 500 mg BID. Please continue twice-weekly vitals and recheck HbA1c in 3 months.</div>
+          </div>
+        </div>
+
+        <!-- HCP -->
+        <div class="content hide" data-view="hcp">
+          <div class="panel">
+            <h4>Today's visits</h4>
+            <table>
+              <tr><th>Time</th><th>Patient</th><th>Type</th><th>Status</th></tr>
+              <tr><td>09:00</td><td>Robert Chen</td><td>Scheduled</td><td><span class="badge b-ok">Completed</span></td></tr>
+              <tr><td>10:00</td><td>Eleanor Smith</td><td>Subscription</td><td><span class="badge b-info" id="visitStatus">In progress</span></td></tr>
+              <tr><td>13:30</td><td>Margaret Johnson</td><td>Emergency</td><td><span class="badge b-high">Urgent</span></td></tr>
+            </table>
+          </div>
+          <div class="panel">
+            <h4>Record vitals: Eleanor Smith</h4>
+            <div class="vit">
+              <div><label>Temperature (°F)</label><input value="98.4"></div>
+              <div><label>Blood pressure</label><input value="128/82"></div>
+              <div><label>SpO₂ (%)</label><input value="97"></div>
+              <div><label>Glucose (mg/dL)</label><input value="118"></div>
+              <div><label>Pulse (bpm)</label><input value="76"></div>
+              <div><label>Weight (lb)</label><input value="142"></div>
+            </div>
+            <div style="margin-top:12px"><label class="muted" style="font-size:.75rem">Exam notes</label><textarea rows="2">Alert and oriented. Mild ankle edema, left side. Healing incision site clean, dry.</textarea></div>
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn primary" style="padding:9px 16px" onclick="completeVisit(this)">✓ Save &amp; complete visit</button>
+              <a class="btn ghost" style="padding:9px 16px" href="#lab">Upload lab values →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOCTOR -->
+        <div class="content hide" data-view="doctor">
+          <div class="row r2">
+            <div class="panel">
+              <h4>Review queue (abnormal first)</h4>
+              <div class="q urgent"><div><div class="who">Margaret Johnson</div><div class="sub">Metabolic panel · 4 abnormal values</div></div><span class="badge b-high">ABNORMAL</span></div>
+              <div class="q urgent"><div><div class="who">Eleanor Smith</div><div class="sub">CBC + HbA1c · 3 abnormal values</div></div><span class="badge b-high">ABNORMAL</span></div>
+              <div class="q"><div><div class="who">Robert Chen</div><div class="sub">Lipid panel · within range</div></div><span class="badge b-ok">NORMAL</span></div>
+            </div>
+            <div class="panel">
+              <h4>Patient: Eleanor Smith, 78</h4>
+              <div class="muted" style="font-size:.86rem">Type 2 DM risk · Hypertension · Post-op (hip)</div>
+              <h4 style="margin-top:14px">HbA1c trend</h4>
+              <svg class="spark" id="sparkA1c" viewBox="0 0 300 46" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+          <div class="panel">
+            <h4>Lab report: CBC + HbA1c</h4>
+            <table id="docLab"></table>
+            <div style="margin-top:14px"><label class="muted" style="font-size:.75rem">Clinical note</label><textarea rows="2" id="docNote">Pre-diabetic range confirmed. Mild anemia likely nutritional. Starting metformin 500 mg BID.</textarea></div>
+            <label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:.88rem"><input type="checkbox" checked style="width:auto"> Publish summary to patient dashboard</label>
+            <button class="btn primary" style="padding:9px 16px;margin-top:12px" onclick="signNote(this)">Sign &amp; mark reviewed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <div class="eyebrow">Lab analysis engine</div>
+    <h2>Abnormal results, flagged the moment they're entered</h2>
+    <p class="muted">Every lab value is compared to its reference range. Anything out of range is flagged HIGH or LOW and moves the report to the top of the doctor's queue. Try changing the values below.</p>
+    <div class="sim">
+      <div class="panel" id="simIn"><h4>Enter lab values</h4></div>
+      <div class="panel">
+        <h4>Analyzer output</h4>
+        <div id="simSummary" style="margin-bottom:10px"></div>
+        <table id="simOut"></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" style="background:#fff;border-top:1px solid var(--g200)">
+  <div class="wrap">
+    <div class="eyebrow">End-to-end workflow</div>
+    <h2>From the living room to the clinic, and back</h2>
+    <div class="flow">
+      <div class="step"><h3>Nurse visits</h3><p class="muted">Records vitals, uploads a lab report and condition photos, then completes the visit. Out-of-range values are flagged on entry.</p></div>
+      <div class="step"><h3>Doctor reviews</h3><p class="muted">The abnormal report jumps to the top of the queue in red. The doctor reviews the flags, writes a note and instructions, and publishes a summary.</p></div>
+      <div class="step"><h3>Family stays informed</h3><p class="muted">The patient dashboard shows new vitals, labs, photos and the doctor's note, with trend analytics over time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <div class="wrap">
+    <div class="eyebrow">Under the hood</div>
+    <h2>Technology</h2>
+    <div class="tech">
+      <span>React 18</span><span>Vite</span><span>React Router</span><span>Node.js</span><span>Express</span><span>MySQL 8</span><span>JWT auth</span><span>Multer uploads</span><span>RBAC</span><span>Immutable audit log</span>
+    </div>
+    <h3 style="margin-top:40px">Run it locally</h3>
+    <pre><span class="c"># backend (needs MySQL 8 on :3306)</span>
+cd backend &amp;&amp; cp .env.example .env
+npm install &amp;&amp; npm run init-db &amp;&amp; npm run seed
+npm start                <span class="c"># http://localhost:4000</span>
+
+<span class="c"># frontend</span>
+cd frontend &amp;&amp; npm install &amp;&amp; npm run dev   <span class="c"># http://localhost:5173</span>
+
+<span class="c"># demo logins (password: password)</span>
+patient@demo.com · hcp@demo.com · doctor@demo.com</pre>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>ElderCare Digital Platform</b> · Product demo
+    <div class="disclaimer">This page is an interactive showcase that uses fictional sample data. It is not a medical device and does not provide medical advice.</div>
+  </div>
+</footer>
+
+<script>
+  // ---- Role switcher -------------------------------------------------------
+  const ROLES = {
+    patient: { lbl:'Patient Portal', title:'Overview', name:'Eleanor Smith', role:'Patient', av:'ES',
+      nav:['Overview','Subscriptions','Bookings','Pharmacy & Supplies','Health Analytics'] },
+    hcp:     { lbl:'HCP / Nurse Portal', title:'My Visits', name:'Grace Lee, RN', role:'HCP / Nurse', av:'GL',
+      nav:['My Visits','Visit Details'] },
+    doctor:  { lbl:'Clinical Portal', title:'Clinical Portal', name:'Dr. Alan Patel', role:'Doctor', av:'AP',
+      nav:['Review Queue','Patient Chart','Lab Review'] },
+  };
+  function setRole(r){
+    const c = ROLES[r];
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.role===r));
+    document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('hide',v.dataset.view!==r));
+    sideLbl.textContent=c.lbl; barTitle.textContent=c.title; uname.textContent=c.name; urole.textContent=c.role; avatar.textContent=c.av;
+    sideNav.innerHTML=c.nav.map((n,i)=>`<div class="item ${i===0?'on':''}">${n}</div>`).join('');
+  }
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setRole(t.dataset.role)));
+  setRole('patient');
+
+  function completeVisit(btn){
+    visitStatus.className='badge b-ok'; visitStatus.textContent='Completed';
+    btn.textContent='✓ Visit completed'; btn.disabled=true;
+  }
+  function signNote(btn){ btn.textContent='✓ Reviewed & published'; btn.disabled=true; }
+
+  // ---- Sparklines ----------------------------------------------------------
+  function spark(el, data, color, lo, hi){
+    const min=Math.min(...data,lo??Infinity)-4, max=Math.max(...data,hi??-Infinity)+4, W=300,H=46;
+    const x=i=>i*(W/(data.length-1)), y=v=>H-((v-min)/(max-min))*H;
+    let band='';
+    if(lo!=null&&hi!=null) band=`<rect x="0" y="${y(hi)}" width="${W}" height="${y(lo)-y(hi)}" fill="#dcfce7" opacity=".6"/>`;
+    const pts=data.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+    el.innerHTML=band+`<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${pts}"/>`+
+      `<circle cx="${x(data.length-1)}" cy="${y(data.at(-1))}" r="4" fill="${color}"/>`;
+  }
+  spark(sparkBP,[142,138,135,136,131,130,129,128],'#0891b2',90,130);
+  spark(sparkGlu,[142,136,131,127,124,121,119,118],'#dc2626',70,99);
+  spark(sparkA1c,[7.1,6.9,6.7,6.5,6.4,6.3,6.2,6.1].map(v=>v*10),'#0d9488',40,56);
+
+  // ---- Lab analyzer (mirrors backend/services/labAnalyzer.js) -------------
+  const RANGES = [
+    ['Hemoglobin','g/dL',12.0,17.5,11.2],
+    ['Glucose (fasting)','mg/dL',70,99,118],
+    ['HbA1c','%',4.0,5.6,6.1],
+    ['Potassium','mmol/L',3.5,5.1,4.2],
+    ['Creatinine','mg/dL',0.6,1.3,0.9],
+    ['LDL Cholesterol','mg/dL',0,100,148],
+    ['Vitamin D','ng/mL',30,100,24],
+  ];
+  function flag(v,lo,hi){ if(v===''||isNaN(v)) return 'pending'; v=+v; return v<lo?'low':v>hi?'high':'normal'; }
+  function badge(f){ return {high:'<span class="badge b-high">HIGH</span>',low:'<span class="badge b-low">LOW</span>',normal:'<span class="badge b-ok">NORMAL</span>',pending:'<span class="badge b-pend">—</span>'}[f]; }
+  function labRows(rows){
+    return '<tr><th>Test</th><th>Value</th><th>Reference</th><th>Flag</th></tr>'+rows.map(([n,u,lo,hi,v])=>{
+      const f=flag(v,lo,hi); return `<tr class="${f==='high'||f==='low'?'abn':''}"><td>${n}</td><td><b>${v===''?'—':v}</b> ${u}</td><td class="muted">${lo}–${hi}</td><td>${badge(f)}</td></tr>`;
+    }).join('');
+  }
+  docLab.innerHTML=labRows(RANGES.slice(0,3).concat([['WBC','K/uL',4.0,11.0,6.2],['Platelets','K/uL',150,400,240]]));
+
+  simIn.innerHTML+=RANGES.map(([n,u,lo,hi,v],i)=>
+    `<div class="simrow"><div>${n}<br><span class="rng">ref ${lo}–${hi} ${u}</span></div><input type="number" step="any" data-i="${i}" value="${v}"><span class="muted" style="font-size:.8rem">${u}</span></div>`).join('');
+  function runSim(){
+    const rows=RANGES.map((r,i)=>{ const inp=simIn.querySelector(`[data-i="${i}"]`); return [r[0],r[1],r[2],r[3],inp.value]; });
+    simOut.innerHTML=labRows(rows);
+    const abn=rows.filter(r=>['high','low'].includes(flag(r[4],r[2],r[3]))).length;
+    simSummary.innerHTML = abn
+      ? `<div class="q urgent" style="margin:0"><div><div class="who">${abn} abnormal value${abn>1?'s':''} detected</div><div class="sub">Report flagged and moved to the top of the doctor's review queue</div></div><span class="badge b-high">ABNORMAL</span></div>`
+      : `<div class="q" style="margin:0"><div><div class="who">All values within range</div><div class="sub">Report queued for routine review</div></div><span class="badge b-ok">NORMAL</span></div>`;
+  }
+  simIn.addEventListener('input',runSim); runSim();
+</script>
+</body>
+</html>
