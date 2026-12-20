@@ -139,9 +139,9 @@
     <div class="links">
       <a href="#portals">Portals</a>
       <a href="#demo">Live Demo</a>
-      <a href="#lab">Lab Engine</a>
+      <a href="#lab">Lab Alerts</a>
       <a href="#flow">Workflow</a>
-      <a href="#tech">Tech</a>
+
     </div>
   </div>
 </nav>
@@ -150,16 +150,16 @@
   <div class="wrap">
     <div class="eyebrow">Elder-care, connected end to end</div>
     <h1>One platform for <span>families, nurses &amp; doctors</span> caring for older adults.</h1>
-    <p class="lead">ElderCare brings home-care subscriptions, nurse visits, vitals, lab reports and clinical review into a single, role-aware platform, so abnormal results reach a doctor fast and families always know what's happening.</p>
+    <p class="lead">ElderCare brings home-care subscriptions, nurse visits, vitals, lab reports and clinical review into one simple, connected experience, so abnormal results reach a doctor fast and families always know what's happening.</p>
     <div class="cta">
       <a class="btn primary" href="#demo">▶ Try the interactive demo</a>
       <a class="btn ghost" href="#portals">Explore the portals</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>3</b><span class="muted">Role-based portals</span></div>
-      <div class="stat"><b>Auto</b><span class="muted">Abnormal lab flagging</span></div>
-      <div class="stat"><b>100%</b><span class="muted">Actions audit-logged</span></div>
-      <div class="stat"><b>RBAC</b><span class="muted">Assigned-patient access only</span></div>
+      <div class="stat"><b>3</b><span class="muted">Dedicated portals</span></div>
+      <div class="stat"><b>Instant</b><span class="muted">Alerts on abnormal results</span></div>
+      <div class="stat"><b>24/7</b><span class="muted">Emergency care booking</span></div>
+      <div class="stat"><b>Private</b><span class="muted">Each person sees only their own patients</span></div>
     </div>
   </div>
 </header>
@@ -187,11 +187,11 @@
         <h3>Nurse / HCP</h3>
         <ul>
           <li>Daily visit schedule &amp; assigned patient roster</li>
-          <li>Structured vitals: temp, BP, SpO₂, glucose, pulse, weight</li>
-          <li>Lab upload (scan/PDF) with structured value entry</li>
-          <li>Abnormal values detected automatically against reference ranges</li>
+          <li>Record vitals: temperature, blood pressure, oxygen, glucose, pulse, weight</li>
+          <li>Upload lab reports and enter results on the spot</li>
+          <li>Out-of-range results highlighted automatically</li>
           <li>Condition photos with body-site tagging</li>
-          <li>Visit lifecycle: pending → in-progress → completed</li>
+          <li>Track each visit from start to finish</li>
         </ul>
       </div>
       <div class="card">
@@ -213,7 +213,7 @@
   <div class="wrap">
     <div class="eyebrow">Interactive demo</div>
     <h2>See it from every seat</h2>
-    <p class="muted">Switch roles to explore each portal. Everything here runs in your browser with sample data, and no real patient information is used.</p>
+    <p class="muted">Switch roles to explore each portal. Everything here uses sample data; no real patient information is shown.</p>
 
     <div class="tabs" role="tablist">
       <button class="tab active" data-role="patient">Patient / Caregiver</button>
@@ -324,13 +324,13 @@
 
 <section id="lab">
   <div class="wrap">
-    <div class="eyebrow">Lab analysis engine</div>
+    <div class="eyebrow">Smart lab alerts</div>
     <h2>Abnormal results, flagged the moment they're entered</h2>
-    <p class="muted">Every lab value is compared to its reference range. Anything out of range is flagged HIGH or LOW and moves the report to the top of the doctor's queue. Try changing the values below.</p>
+    <p class="muted">Each lab result is checked against its healthy range. Anything too high or too low is highlighted and sent straight to the top of the doctor's list. Try changing the values below.</p>
     <div class="sim">
-      <div class="panel" id="simIn"><h4>Enter lab values</h4></div>
+      <div class="panel" id="simIn"><h4>Try some lab results</h4></div>
       <div class="panel">
-        <h4>Analyzer output</h4>
+        <h4>Results</h4>
         <div id="simSummary" style="margin-bottom:10px"></div>
         <table id="simOut"></table>
       </div>
@@ -347,27 +347,6 @@
       <div class="step"><h3>Doctor reviews</h3><p class="muted">The abnormal report jumps to the top of the queue in red. The doctor reviews the flags, writes a note and instructions, and publishes a summary.</p></div>
       <div class="step"><h3>Family stays informed</h3><p class="muted">The patient dashboard shows new vitals, labs, photos and the doctor's note, with trend analytics over time.</p></div>
     </div>
-  </div>
-</section>
-
-<section id="tech">
-  <div class="wrap">
-    <div class="eyebrow">Under the hood</div>
-    <h2>Technology</h2>
-    <div class="tech">
-      <span>React 18</span><span>Vite</span><span>React Router</span><span>Node.js</span><span>Express</span><span>MySQL 8</span><span>JWT auth</span><span>Multer uploads</span><span>RBAC</span><span>Immutable audit log</span>
-    </div>
-    <h3 style="margin-top:40px">Run it locally</h3>
-    <pre><span class="c"># backend (needs MySQL 8 on :3306)</span>
-cd backend &amp;&amp; cp .env.example .env
-npm install &amp;&amp; npm run init-db &amp;&amp; npm run seed
-npm start                <span class="c"># http://localhost:4000</span>
-
-<span class="c"># frontend</span>
-cd frontend &amp;&amp; npm install &amp;&amp; npm run dev   <span class="c"># http://localhost:5173</span>
-
-<span class="c"># demo logins (password: password)</span>
-patient@demo.com · hcp@demo.com · doctor@demo.com</pre>
   </div>
 </section>
 
@@ -418,7 +397,7 @@ patient@demo.com · hcp@demo.com · doctor@demo.com</pre>
   spark(sparkGlu,[142,136,131,127,124,121,119,118],'#dc2626',70,99);
   spark(sparkA1c,[7.1,6.9,6.7,6.5,6.4,6.3,6.2,6.1].map(v=>v*10),'#0d9488',40,56);
 
-  // ---- Lab analyzer (mirrors backend/services/labAnalyzer.js) -------------
+  // ---- Lab result checker ---------------------------------------------------
   const RANGES = [
     ['Hemoglobin','g/dL',12.0,17.5,11.2],
     ['Glucose (fasting)','mg/dL',70,99,118],
